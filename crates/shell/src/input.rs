@@ -47,8 +47,8 @@ pub enum Grab {
     /// The slider and its box, and whether it is one of the thick ones.
     Slide(Slide, Rect, bool),
     Text(Field, Slot),
-    /// A list by the mark at its edge, and how far down the mark.
-    Scroll(Slot, f32),
+    /// A list by the mark at its edge, whether it is the aside list, and how far down the mark.
+    Scroll(Slot, bool, f32),
     /// An app being moved along the bar, by its picture.
     App(String, isize),
     /// A tile of Start, and its picture once it moves.
@@ -277,9 +277,9 @@ impl App {
                 let (f, slot) = (*f, *slot);
                 self.place_caret(n, slot, f, x, true);
             }
-            Grab::Scroll(slot, d) => {
-                let (slot, d) = (*slot, *d);
-                self.scroll_to(n, slot, y - d);
+            Grab::Scroll(slot, aside, d) => {
+                let (slot, aside, d) = (*slot, *aside, *d);
+                self.scroll_to(n, slot, aside, y - d);
             }
             Grab::App(..) => self.drag_app(n, at),
             Grab::Start { .. } => self.drag_pin(n, x, y),
@@ -397,11 +397,11 @@ impl App {
         let win = self.screens[n].input;
         let hit = at.and_then(|(x, y)| self.screens[n].hit(&self.st, x, y)).filter(|(s, _)| self.modal_allows(*s)).map(|(s, p)| (win, s, p));
         self.pointer = at.map(|(x, y)| (win, x, y));
-        let edge = hit.zip(at).filter(|((_, s, _), (x, y))| self.screens[n].edge(*s, *x, *y).is_some()).map(|(h, _)| (h.0, h.1));
+        let edge = hit.zip(at).and_then(|((w, s, _), (x, y))| self.screens[n].edge(s, x, y).map(|(aside, _)| (w, s, aside)));
         if edge != self.edge {
-            for ((w, slot), on) in [(self.edge, false), (edge, true)].into_iter().filter_map(|(e, on)| Some((e?, on))) {
+            for ((w, slot, aside), on) in [(self.edge, false), (edge, true)].into_iter().filter_map(|(e, on)| Some((e?, on))) {
                 if let Some(k) = self.index(w) {
-                    let _ = self.screens[k].with(&self.st, self.motion, slot, |cx, s| s.page.hold(cx, on));
+                    let _ = self.screens[k].with(&self.st, self.motion, slot, |cx, s| s.page.hold(cx, aside, on));
                 }
             }
             self.edge = edge;
@@ -689,10 +689,10 @@ impl App {
             }
             return;
         };
-        if let Some(d) = self.screens[n].edge(slot, x, y).filter(|_| button == Button::Left) {
+        if let Some((aside, d)) = self.screens[n].edge(slot, x, y).filter(|_| button == Button::Left) {
             win::capture(Some(h));
-            self.grab = Grab::Scroll(slot, d);
-            return self.scroll_to(n, slot, y - d);
+            self.grab = Grab::Scroll(slot, aside, d);
+            return self.scroll_to(n, slot, aside, y - d);
         }
         let Some((spot, r)) = place.and_then(|p| self.screens[n].spot(slot, p)).map(|(s, r)| (s.clone(), r)) else {
             if slot == Slot::Sheet && button == Button::Left && matches!(self.screens[n].surface(Slot::Sheet).map(|s| &s.what), Some(What::Settings(_))) {
@@ -1091,10 +1091,10 @@ impl App {
         }
     }
 
-    fn scroll_to(&mut self, n: usize, slot: Slot, y: f32) {
+    fn scroll_to(&mut self, n: usize, slot: Slot, aside: bool, y: f32) {
         let _ = self.screens[n].with(&self.st, self.motion, slot, |cx, s| {
             let what = s.what.clone();
-            s.page.drag(cx, &what, y - s.rect.y)
+            s.page.drag(cx, &what, aside, y - s.rect.y)
         });
         self.rests();
     }

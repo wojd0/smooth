@@ -234,8 +234,8 @@ pub struct Out {
     pub pin_cells: Vec<Rect>,
     /// Where the scrolled part goes and how tall it is.
     pub body: Option<(Rect, f32)>,
-    /// The same for the list of the day.
-    pub day: Option<(Rect, f32)>,
+    /// Another scrolled part, such as the list of the day or the settings sidebar.
+    pub aside: Option<(Rect, f32)>,
     /// Where the wheel turns the leaves of the calendar.
     pub leaves: Option<Rect>,
     pub caret: Option<Rect>,
@@ -262,7 +262,7 @@ impl Out {
         self.thumbs.iter_mut().for_each(|t| flip(&mut t.1));
         self.edits.iter_mut().for_each(|e| flip(&mut e.1));
         self.pin_cells.iter_mut().chain(&mut self.leaves).chain(&mut self.caret).chain(&mut self.centre).for_each(flip);
-        self.body.iter_mut().chain(&mut self.day).chain(&mut self.ring).for_each(|b| flip(&mut b.0));
+        self.body.iter_mut().chain(&mut self.aside).chain(&mut self.ring).for_each(|b| flip(&mut b.0));
         self.wave.iter_mut().for_each(|w| flip(&mut w.0));
         self.marquee.iter_mut().chain(&mut self.verse).for_each(|t| flip(&mut t.0));
     }

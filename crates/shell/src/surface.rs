@@ -58,8 +58,8 @@ pub fn px(r: Rect, k: f32) -> Rect {
 pub enum Place {
     Chrome(usize),
     Body(usize),
-    /// In the list of the day.
-    Day(usize),
+    /// In the secondary scrolled part (list of the day or settings sidebar).
+    Aside(usize),
 }
 
 /// Leave four units around the icon for the folder's shadow.
@@ -110,6 +110,8 @@ struct Body {
     centre: Option<Rect>,
     /// A finger has pushed it: when, from where, how fast, and how it comes to rest.
     pushed: Option<(Instant, f32, f32, Spring)>,
+    /// Whether this is the secondary scrolled part.
+    aside: bool,
     /// Whose list it is, if it is the list of a day.
     day: Option<Date>,
     /// Read from right to left, so its mark is on the left.
@@ -127,7 +129,7 @@ fn hover(cx: &Cx, area: (f32, f32)) -> Result<Frame> {
 }
 
 impl Body {
-    fn new(cx: &Cx, host: &ContainerVisual, area: Rect, total: f32, day: Option<Date>) -> Result<Body> {
+    fn new(cx: &Cx, host: &ContainerVisual, area: Rect, total: f32, aside: bool, day: Option<Date>) -> Result<Body> {
         let c = &cx.gfx.compositor;
         let k = cx.scale;
         let a = px(area, k);
@@ -160,6 +162,7 @@ impl Body {
             scroll: 0.0,
             centre: None,
             pushed: None,
+            aside,
             day,
             rtl: cx.st.rtl,
             out: Out::default(),
@@ -195,8 +198,8 @@ impl Body {
             l.paint(self.area.w, h, k, |p| {
                 p.inner(rect(0.0, -y, self.area.w, self.total), |p| {
                     let mut ui = Ui::new(p, cx.st, cx.ctx);
-                    if self.day.is_some() {
-                        views::day(&mut ui);
+                    if self.aside {
+                        views::aside(&mut ui, w);
                     } else {
                         views::body(&mut ui, w);
                     }
@@ -340,6 +343,14 @@ impl Body {
         let h = (self.area.h * self.area.h / self.total.max(1.0)).max(24.0);
         ((self.area.h - h) * self.scroll / self.limit().max(1.0), h)
     }
+    fn edge_at(&self, x: f32, y: f32) -> Option<f32> {
+        if self.limit() <= 0.0 {
+            return None;
+        }
+        let ((top, h), down) = (self.marked(), y - self.area.y);
+        let on = rect(if self.rtl { self.area.x } else { self.area.right() - GRIP }, self.area.y, GRIP, self.area.h).contains(x, y);
+        on.then(|| if (top..=top + h).contains(&down) { down - top } else { h / 2.0 })
+    }
     fn go(&mut self, cx: &Cx, w: &What, to: f32, spring: Option<Spring>) -> Result<()> {
         let to = to.clamp(0.0, self.limit());
         if to == self.scroll {
@@ -461,8 +472,8 @@ pub struct Page {
     chrome: Layer,
     size: Rect,
     body: Option<Body>,
-    /// The list of the day, which scrolls apart from the other one.
-    day: Option<Body>,
+    /// The secondary scrolled part (list of the day or settings sidebar).
+    aside: Option<Body>,
     hover: Option<Frame>,
     ring: Option<Frame>,
     focus: Option<Frame>,
@@ -498,7 +509,7 @@ impl Page {
             chrome,
             size: Rect::default(),
             body: None,
-            day: None,
+            aside: None,
             hover: None,
             ring: None,
             focus: None,
@@ -525,12 +536,13 @@ impl Page {
         match p {
             Place::Chrome(_) => None,
             Place::Body(_) => self.body.as_ref(),
-            Place::Day(_) => self.day.as_ref(),
+            Place::Aside(_) => self.aside.as_ref(),
         }
     }
     /// Put a scrolled part where the chrome has left room for it. It stays where it was scrolled to,
     /// unless it shows something else now.
-    fn lay(&mut self, cx: &Cx, w: &What, was: Option<Body>, room: Option<(Rect, f32)>, day: Option<Date>, swap: bool) -> Result<Option<Body>> {
+    #[allow(clippy::too_many_arguments)]
+    fn lay(&mut self, cx: &Cx, w: &What, was: Option<Body>, room: Option<(Rect, f32)>, aside: bool, day: Option<Date>, swap: bool) -> Result<Option<Body>> {
         let Some((area, total)) = room else {
             match was {
                 Some(b) if swap => self.retire(cx, b)?,
@@ -542,7 +554,7 @@ impl Page {
         let mut b = match was {
             Some(b) if !swap && b.area == area && b.total == total && b.day == day => b,
             was => {
-                let mut b = Body::new(cx, &self.root, area, total, day)?;
+                let mut b = Body::new(cx, &self.root, area, total, aside, day)?;
                 if swap {
                     b.scroll = 0.0;
                     fade(&b.clip, Some(0.0), 1.0, cx.motion.content_in(), Duration::ZERO)?;
@@ -604,9 +616,24 @@ impl Page {
         self.out = out;
         self.parts(cx, soft)?;
         self.sprites(cx)?;
-        let (body, day) = (self.body.take(), self.day.take());
-        self.body = self.lay(cx, w, body, self.out.body, None, swap)?;
-        self.day = self.lay(cx, w, day, self.out.day, Some(cx.st.day), false)?;
+        let (body, aside) = (self.body.take(), self.aside.take());
+        let fresh_aside = aside.is_none();
+        self.body = self.lay(cx, w, body, self.out.body, false, None, swap)?;
+        let day_key = matches!(w, What::Home | What::Calendar).then_some(cx.st.day);
+        self.aside = self.lay(cx, w, aside, self.out.aside, true, day_key, false)?;
+        if matches!(w, What::Settings(_)) {
+            if let Some(b) = &mut self.aside {
+                if let Some((r, _)) = b.out.ring {
+                    if fresh_aside {
+                        if r.bottom() + 24.0 > b.area.h {
+                            b.resume(cx, w, r.bottom() + 24.0 - b.area.h)?;
+                        }
+                    } else if swap {
+                        b.show(cx, w, r)?;
+                    }
+                }
+            }
+        }
         if swap {
             // Places have new numbers: no frame may stay on the place it had.
             self.hover(cx, None)?;
@@ -939,7 +966,7 @@ impl Page {
 
     /// What is at a point of the page. Later spots lie on top of earlier ones.
     pub fn hit(&self, x: f32, y: f32) -> Option<Place> {
-        for (b, place) in [(&self.body, Place::Body as fn(usize) -> Place), (&self.day, Place::Day)] {
+        for (b, place) in [(&self.body, Place::Body as fn(usize) -> Place), (&self.aside, Place::Aside)] {
             if let Some(b) = b.as_ref().filter(|b| b.area.contains(x, y)) {
                 let (bx, by) = (x - b.area.x, y - b.area.y + b.scroll);
                 return b.out.spots.iter().rposition(|s| s.r.contains(bx, by)).map(place);
@@ -958,7 +985,7 @@ impl Page {
     pub fn spot(&self, p: Place) -> Option<&Spot> {
         match p {
             Place::Chrome(i) => self.out.spots.get(i),
-            Place::Body(i) | Place::Day(i) => self.part(p)?.out.spots.get(i),
+            Place::Body(i) | Place::Aside(i) => self.part(p)?.out.spots.get(i),
         }
     }
     /// Where a spot is on the page, scrolling included.
@@ -974,7 +1001,13 @@ impl Page {
     pub fn order(&self) -> Vec<Place> {
         let mut chrome: Vec<usize> = (0..self.out.spots.len()).collect();
         let mut all = vec![];
-        for (b, place) in [(&self.body, Place::Body as fn(usize) -> Place), (&self.day, Place::Day)] {
+        let side_by_side = matches!((&self.aside, &self.body), (Some(a), Some(b)) if a.area.y < b.area.bottom());
+        let parts = if side_by_side {
+            [(&self.aside, Place::Aside as fn(usize) -> Place), (&self.body, Place::Body)]
+        } else {
+            [(&self.body, Place::Body as fn(usize) -> Place), (&self.aside, Place::Aside)]
+        };
+        for (b, place) in parts {
             let Some(b) = b else { continue };
             let (top, bottom) = chrome.into_iter().partition(|i| self.out.spots[*i].r.y < b.area.y);
             chrome = bottom;
@@ -1033,7 +1066,7 @@ impl Page {
         if let Some(b) = self.body.as_ref().filter(|_| !matches!(on, Some(Place::Body(_)))) {
             b.hover.hide_after(time, wait)?;
         }
-        if let Some(b) = self.day.as_ref().filter(|_| !matches!(on, Some(Place::Day(_)))) {
+        if let Some(b) = self.aside.as_ref().filter(|_| !matches!(on, Some(Place::Aside(_)))) {
             b.hover.hide_after(time, wait)?;
         }
         Ok(())
@@ -1044,7 +1077,7 @@ impl Page {
         if let Some(f) = &self.focus {
             f.hide(Duration::ZERO)?;
         }
-        for f in [&self.body, &self.day].into_iter().flatten().filter_map(|b| b.focus.as_ref()) {
+        for f in [&self.body, &self.aside].into_iter().flatten().filter_map(|b| b.focus.as_ref()) {
             f.hide(Duration::ZERO)?;
         }
         let Some((p, r, q)) = p.and_then(|p| self.spot(p).map(|s| (p, s.r, s.glow.unwrap_or(10.0)))) else { return Ok(()) };
@@ -1059,8 +1092,8 @@ impl Page {
                 }
                 self.focus.as_ref().unwrap().go(px(r, k), q * k, None, Duration::ZERO)
             }
-            Place::Body(_) | Place::Day(_) => {
-                let Some(b) = (if matches!(p, Place::Day(_)) { &mut self.day } else { &mut self.body }) else { return Ok(()) };
+            Place::Body(_) | Place::Aside(_) => {
+                let Some(b) = (if matches!(p, Place::Aside(_)) { &mut self.aside } else { &mut self.body }) else { return Ok(()) };
                 if b.focus.is_none() {
                     let f = make(b.area.w * k, b.total * k)?;
                     b.scroller.Children()?.InsertAtTop(&f.visual)?;
@@ -1087,7 +1120,7 @@ impl Page {
     }
     /// Bring row `i` of the list of the day into view.
     pub fn reveal_event(&mut self, cx: &Cx, w: &What, i: usize) -> Result<()> {
-        match &mut self.day {
+        match &mut self.aside {
             Some(b) => b.show(cx, w, views::day_row(b.area.w, i)),
             None => Ok(()),
         }
@@ -1103,8 +1136,8 @@ impl Page {
         }
     }
     fn list(&mut self, at: Option<(f32, f32)>) -> Option<&mut Body> {
-        let day = self.day.as_mut().filter(|b| b.limit() > 0.0 && at.is_some_and(|(x, y)| b.area.contains(x, y)));
-        day.or(self.body.as_mut()).filter(|b| b.limit() > 0.0)
+        let aside = self.aside.as_mut().filter(|b| b.limit() > 0.0 && at.is_some_and(|(x, y)| b.area.contains(x, y)));
+        aside.or(self.body.as_mut()).filter(|b| b.limit() > 0.0)
     }
     /// The same with a finger that came down at `at`.
     pub fn finger(&mut self, cx: &Cx, w: &What, at: Option<(f32, f32)>, does: Pull) -> Result<bool> {
@@ -1115,23 +1148,20 @@ impl Page {
             (Some(b), Pull::Push(speed)) => b.push(cx, w, speed).map(|_| true),
         }
     }
-    /// The edge a list is dragged by, if that is where the point is: how far down the mark it is held.
-    pub fn edge(&self, x: f32, y: f32) -> Option<f32> {
-        let b = self.body.as_ref().filter(|b| b.limit() > 0.0)?;
-        let ((top, h), down) = (b.marked(), y - b.area.y);
-        let on = rect(if b.rtl { b.area.x } else { b.area.right() - GRIP }, b.area.y, GRIP, b.area.h).contains(x, y);
-        on.then(|| if (top..=top + h).contains(&down) { down - top } else { h / 2.0 })
+    /// The edge a list is dragged by, if that is where the point is: whether it is the aside list and how far down the mark it is held.
+    pub fn edge(&self, x: f32, y: f32) -> Option<(bool, f32)> {
+        self.aside.as_ref().and_then(|b| b.edge_at(x, y)).map(|d| (true, d)).or_else(|| self.body.as_ref().and_then(|b| b.edge_at(x, y)).map(|d| (false, d)))
     }
     /// The pointer has come to that edge, or left it.
-    pub fn hold(&mut self, cx: &Cx, on: bool) -> Result<()> {
-        let Some(b) = &mut self.body else { return Ok(()) };
+    pub fn hold(&mut self, cx: &Cx, aside: bool, on: bool) -> Result<()> {
+        let Some(b) = (if aside { &mut self.aside } else { &mut self.body }) else { return Ok(()) };
         b.held = on;
         b.mark(cx.scale, None)?;
         fade(&b.thumb, None, on as u8 as f32, cx.motion.content_in(), Duration::ZERO)
     }
     /// Scroll until the mark is at `top`.
-    pub fn drag(&mut self, cx: &Cx, w: &What, top: f32) -> Result<()> {
-        let Some(b) = &mut self.body else { return Ok(()) };
+    pub fn drag(&mut self, cx: &Cx, w: &What, aside: bool, top: f32) -> Result<()> {
+        let Some(b) = (if aside { &mut self.aside } else { &mut self.body }) else { return Ok(()) };
         let room = (b.area.h - b.marked().1).max(1.0);
         b.go(cx, w, (top - b.area.y) / room * b.limit(), None)
     }
@@ -1288,7 +1318,7 @@ impl Surface {
         if let (Some(b), Some(old)) = (&mut next.body, &self.page.body) {
             b.resume(cx, &self.what, old.scroll).inspect_err(|_| next.remove(&self.glass))?;
         }
-        if let (Some(b), Some(old)) = (&mut next.day, &self.page.day) {
+        if let (Some(b), Some(old)) = (&mut next.aside, &self.page.aside) {
             b.resume(cx, &self.what, old.scroll)?;
         }
         std::mem::replace(&mut self.page, next).remove(&self.glass);
