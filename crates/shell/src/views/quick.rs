@@ -260,7 +260,7 @@ pub fn draw(ui: &mut Ui, q: Quick) {
         Quick::Vpn => {
             let mut a = a;
             head(ui, &mut a, "VPN", None);
-            ui.button(a.cut_bottom(36.0), Some(g::SETTINGS), tr("Windows settings"), Kind::Normal, page(Tile::Vpn));
+            ui.button(a.cut_bottom(36.0), Some(g::WINDOWS_SETTINGS), tr("Windows settings"), Kind::Normal, page(Tile::Vpn));
             a.cut_bottom(10.0);
             let n = ui.st.net.vpns.len();
             if n == 0 {
@@ -587,13 +587,13 @@ fn wifi(ui: &mut Ui, mut a: Rect) {
             ui.button(refresh, Some(g::REFRESH), tr("Refresh"), Kind::Normal, Act::RefreshWifi);
         }
     }
-    ui.button(foot, None, tr("Network settings"), Kind::Normal, Act::Url("ms-settings:network-wifi".into()));
+    ui.button(foot, Some(g::WINDOWS_SETTINGS), tr("Network settings"), Kind::Normal, Act::Url("ms-settings:network-wifi".into()));
     a.cut_bottom(10.0);
     if !on {
         ui.empty(a, g::WIFI[0], tr("Wi-Fi is off"), "");
     } else if st.net.blocked {
         ui.empty(rect(a.x, a.y, a.w, a.h - 40.0), g::PLACE, tr("Windows hides the network list"), tr("Allow location access for desktop apps"));
-        ui.button(rect(a.cx() - 90.0, a.bottom() - 110.0, 180.0, 34.0), None, tr("Open settings"), Kind::Normal, Act::Url("ms-settings:privacy-location".into()));
+        ui.button(rect(a.cx() - 90.0, a.bottom() - 110.0, 180.0, 34.0), Some(g::WINDOWS_SETTINGS), tr("Open settings"), Kind::Normal, Act::Url("ms-settings:privacy-location".into()));
     } else if st.net.networks.is_empty() {
         ui.empty(a, g::WIFI[4], tr("Looking for networks…"), "");
     } else {
@@ -646,7 +646,7 @@ fn bluetooth(ui: &mut Ui, mut a: Rect) {
     let on = st.net.bluetooth.unwrap_or(false);
     head(ui, &mut a, "Bluetooth", st.net.bluetooth.map(|on| (on, Act::Bluetooth(!on))));
     let foot = a.cut_bottom(36.0);
-    ui.button(foot, Some(g::ADD), tr("Devices"), Kind::Normal, Act::Url(DEVICES.into()));
+    ui.button(foot, Some(g::WINDOWS_SETTINGS), tr("Devices"), Kind::Normal, Act::Url(DEVICES.into()));
     a.cut_bottom(10.0);
     if !on {
         ui.empty(a, g::BLUETOOTH, tr("Bluetooth is off"), "");
@@ -679,7 +679,7 @@ fn power(ui: &mut Ui, mut a: Rect) {
         a.cut_top(12.0);
     }
     ui.text(tr("Plan"), a.cut_top(28.0).inset(4.0, 0.0), 12.5, 600, c.dim);
-    ui.button(a.cut_bottom(36.0), None, tr("Power settings"), Kind::Normal, Act::Url("ms-settings:powersleep".into()));
+    ui.button(a.cut_bottom(36.0), Some(g::WINDOWS_SETTINGS), tr("Power settings"), Kind::Normal, Act::Url("ms-settings:powersleep".into()));
     a.cut_bottom(8.0);
     ui.out.body = Some((a, st.plans.len() as f32 * 42.0));
 }
@@ -832,7 +832,7 @@ pub fn body(ui: &mut Ui, q: Quick) {
 fn part(ui: &mut Ui, r: Rect, title: &str, page: &str) {
     let mut r = r.inset(4.0, 0.0);
     let more = tr("Windows settings");
-    let b = ui.icon_button(r.cut_right(28.0).center(28.0, 28.0), g::SETTINGS, &pair(title, more), Act::Url(page.into()));
+    let b = ui.icon_button(r.cut_right(28.0).center(28.0, 28.0), g::WINDOWS_SETTINGS, &pair(title, more), Act::Url(page.into()));
     b.tip = Some(more.into());
     ui.text(title, r, 12.5, 600, ui.c.dim);
 }
