@@ -83,3 +83,11 @@ If a view does not repaint after a change of the state, compare the topic that t
 - Add one line for a new text to every file in `crates/core/src/lang/` except `en.txt`. The tests fail if a file does not have it.
 - Write a sentence with a value as one text with `{}`, because the order of words is different in other languages.
 - Arabic and Persian turn the whole layout around. Read "From right to left" in `docs/DESIGN.md` before you change positions.
+
+## Git
+
+When the user says "add it to main", do these steps:
+
+1. Commit the remaining work to the current branch.
+2. Merge the current branch into `main`.
+3. Push `main` to `origin`.
