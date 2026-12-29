@@ -517,17 +517,7 @@ fn keys_of(p: Page) -> &'static [&'static str] {
             "search.folders",
             "bar.start_button",
         ],
-        Page::Clock => &[
-            "general.clock",
-            "general.week",
-            "general.calendar",
-            "general.second_calendar",
-            "status.seconds",
-            "status.date",
-            "status.two_lines",
-            "status.calendar",
-            "home.remind_minutes",
-        ],
+        Page::Clock => &["general.clock", "general.week", "general.calendar", "general.second_calendar", "status.seconds", "status.date", "status.two_lines", "status.calendar", "home.remind_minutes"],
         Page::Weather => &["weather.units", "weather.air"],
         Page::Quick => &[
             "status.hidden",
@@ -544,28 +534,12 @@ fn keys_of(p: Page) -> &'static [&'static str] {
         Page::Monitors => &["bar.meters", "bar.disk", "bar.drive", "bar.adapter", "bar.bits", "bar.gpu", "bar.card"],
         Page::Ai => &["ai.t3", "ai.claude", "ai.codex", "ai.ask_claude", "ai.ask_codex", "ai.orca", "ai.number", "ai.both", "ai.count", "ai.detail", "ai.grouped", "ai.warn"],
         Page::Other => &["bar.desktops", "bar.tray_arrow"],
-        Page::Alerts => &[
-            "alerts.do_not_disturb",
-            "alerts.quiet_shared",
-            "alerts.in_pill",
-            "alerts.card",
-            "alerts.only_ours",
-            "alerts.flashing",
-            "alerts.screen",
-            "alerts.over_full",
-            "alerts.seconds",
-        ],
-        Page::Keys => &[
-            "general.win_key",
-            "general.alt_tab",
-            "general.media_keys",
-            "general.clips_key",
-            "general.search_key",
-            "switcher.same_app",
-            "switcher.place",
-            "switcher.by_click",
-            "switcher.this_screen",
-        ],
+        Page::Alerts => {
+            &["alerts.do_not_disturb", "alerts.quiet_shared", "alerts.in_pill", "alerts.card", "alerts.only_ours", "alerts.flashing", "alerts.screen", "alerts.over_full", "alerts.seconds"]
+        }
+        Page::Keys => {
+            &["general.win_key", "general.alt_tab", "general.media_keys", "general.clips_key", "general.search_key", "switcher.same_app", "switcher.place", "switcher.by_click", "switcher.this_screen"]
+        }
         Page::General => &["general.language", "general.replace_taskbar", "tools.task_manager", "tools.file_manager", "tools.settings"],
         Page::Privacy => &[],
         Page::About => &["general.updates"],
@@ -1156,11 +1130,7 @@ fn monitors(l: &mut List) {
         // One that was chosen may only be asleep.
         l.warn = cfg.bar.gpu == GpuShows::Temperature && card.is_empty() && st.stats.gpus.first().is_some_and(|g| g.celsius.is_none());
         let sub = if l.warn { tr("This card does not tell its temperature") } else { "" };
-        l.pick(
-            tr("On the graphics card island"),
-            sub,
-            picks!(cfg.bar.gpu, bar.gpu; tr("Load") => GpuShows::Load, tr("Video memory") => GpuShows::Memory, tr("Temperature") => GpuShows::Temperature),
-        );
+        l.pick(tr("On the graphics card island"), sub, picks!(cfg.bar.gpu, bar.gpu; tr("Load") => GpuShows::Load, tr("Video memory") => GpuShows::Memory, tr("Temperature") => GpuShows::Temperature));
     }
     l.section(island_name(Island::Disk));
     island_place(l, Island::Disk, tr("On the bar"));
@@ -1600,10 +1570,7 @@ mod tests {
         st.drafts.remove(&Field::Find);
 
         // Per-screen bar page includes both hide and island overrides.
-        st.displays = vec![
-            crate::state::Display { key: "m1".into(), name: "Main".into(), monitor: 1 },
-            crate::state::Display { key: "m2".into(), name: "Second".into(), monitor: 2 },
-        ];
+        st.displays = vec![crate::state::Display { key: "m1".into(), name: "Main".into(), monitor: 1 }, crate::state::Display { key: "m2".into(), name: "Second".into(), monitor: 2 }];
         st.only = Some("m2".into());
         let out = easel.draw(&st, ctx, (W, H), |ui| draw(ui, Page::Bar));
         let (body_rect, body_h) = out.body.unwrap();

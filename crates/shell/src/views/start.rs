@@ -145,8 +145,11 @@ pub fn draw(ui: &mut Ui) {
     ui.out.body = Some((a, list_height(st)));
 
     // From the right. The first one behind a menu, so that no single click turns the computer off.
-    let mut buttons =
-        vec![(g::POWER, tr("Power"), Act::Open(What::Menu(Menu::Power))), (g::LOCK, tr("Lock"), Act::Session(Session::Lock)), (g::WINDOWS_SETTINGS, tr("Windows settings"), Act::Url("ms-settings:".into()))];
+    let mut buttons = vec![
+        (g::POWER, tr("Power"), Act::Open(What::Menu(Menu::Power))),
+        (g::LOCK, tr("Lock"), Act::Session(Session::Lock)),
+        (g::WINDOWS_SETTINGS, tr("Windows settings"), Act::Url("ms-settings:".into())),
+    ];
     if st.cfg.search.places {
         // By the names Windows has for them, wherever they are.
         buttons.extend(

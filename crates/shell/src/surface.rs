@@ -1002,11 +1002,8 @@ impl Page {
         let mut chrome: Vec<usize> = (0..self.out.spots.len()).collect();
         let mut all = vec![];
         let side_by_side = matches!((&self.aside, &self.body), (Some(a), Some(b)) if a.area.y < b.area.bottom());
-        let parts = if side_by_side {
-            [(&self.aside, Place::Aside as fn(usize) -> Place), (&self.body, Place::Body)]
-        } else {
-            [(&self.body, Place::Body as fn(usize) -> Place), (&self.aside, Place::Aside)]
-        };
+        let parts =
+            if side_by_side { [(&self.aside, Place::Aside as fn(usize) -> Place), (&self.body, Place::Body)] } else { [(&self.body, Place::Body as fn(usize) -> Place), (&self.aside, Place::Aside)] };
         for (b, place) in parts {
             let Some(b) = b else { continue };
             let (top, bottom) = chrome.into_iter().partition(|i| self.out.spots[*i].r.y < b.area.y);
