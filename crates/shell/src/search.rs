@@ -102,7 +102,7 @@ fn app_actions(st: &State, id: &str, app: Option<&App>) -> [Vec<(char, &'static 
     }
     run.extend(app_place(id, app));
     if let Some((family, _)) = id.split_once('!') {
-        run.push((g::SETTINGS, tr("App settings"), Act::Url(format!("ms-settings:appsfeatures-app?{family}"))));
+        run.push((g::WINDOWS_SETTINGS, tr("App settings"), Act::Url(format!("ms-settings:appsfeatures-app?{family}"))));
     }
     let mut v = vec![];
     let pinned = st.pins().iter().any(|p| p == id);
