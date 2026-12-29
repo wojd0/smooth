@@ -295,8 +295,8 @@ pub struct App {
     pub hover: Option<(isize, Slot, Option<Place>)>,
     /// Another program's file or text hangs on it, over our windows.
     pub dropping: bool,
-    /// The list whose edge it is at.
-    pub edge: Option<(isize, Slot)>,
+    /// The list whose edge it is at, and whether it is the aside list.
+    pub edge: Option<(isize, Slot, bool)>,
     /// The window that is shown whole while pointing at its preview, or 0 for the desktop.
     pub peeked: Option<isize>,
     /// Where it is, on which input window.

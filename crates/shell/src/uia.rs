@@ -88,7 +88,7 @@ fn encode(s: Slot, p: Place) -> usize {
     let (part, n) = match p {
         Place::Chrome(n) => (0, n),
         Place::Body(n) => (2, n),
-        Place::Day(n) => (3, n),
+        Place::Aside(n) => (3, n),
     };
     surface_no(s) << 20 | part << 18 | (n & 0x3ffff)
 }
@@ -102,7 +102,7 @@ pub fn decode(id: usize) -> Option<(Slot, Place)> {
     };
     let n = id & 0x3ffff;
     let place = match id >> 18 & 3 {
-        3 => Place::Day(n),
+        3 => Place::Aside(n),
         2 => Place::Body(n),
         _ => Place::Chrome(n),
     };
@@ -471,7 +471,7 @@ mod tests {
     fn numbers_lead_back_to_places() {
         let slots = [Slot::Menu, Slot::Sheet, Slot::Pop, Slot::Note].into_iter().chain(Island::ALL.iter().map(|i| Slot::Bar(*i)));
         for s in slots {
-            for p in [Place::Chrome(0), Place::Chrome(7), Place::Body(0), Place::Body(900), Place::Day(0), Place::Day(12)] {
+            for p in [Place::Chrome(0), Place::Chrome(7), Place::Body(0), Place::Body(900), Place::Aside(0), Place::Aside(12)] {
                 assert_eq!(decode(encode(s, p)), Some((s, p)));
             }
         }

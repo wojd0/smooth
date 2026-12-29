@@ -130,26 +130,47 @@ pub enum Menu {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Page {
+    // Default (no group heading)
     General,
     Look,
     Bar,
-    /// What the islands are and show.
-    Islands,
-    /// Their icons on the bar, their windows and the switching between them.
-    Apps,
-    Home,
-    Quick,
-    Search,
     Alerts,
     Keys,
+    // Islands
+    Pill,
+    Home,
+    Apps,
+    Search,
+    Clock,
+    Weather,
+    Quick,
+    Monitors,
     Ai,
-    Feeds,
+    Other,
+    // System & App
     Privacy,
     About,
 }
 impl Page {
-    pub const ALL: [Page; 14] =
-        [Page::General, Page::Look, Page::Bar, Page::Islands, Page::Apps, Page::Home, Page::Quick, Page::Search, Page::Alerts, Page::Keys, Page::Ai, Page::Feeds, Page::Privacy, Page::About];
+    pub const ALL: [Page; 17] = [
+        Page::General,
+        Page::Look,
+        Page::Bar,
+        Page::Alerts,
+        Page::Keys,
+        Page::Pill,
+        Page::Home,
+        Page::Apps,
+        Page::Search,
+        Page::Clock,
+        Page::Weather,
+        Page::Quick,
+        Page::Monitors,
+        Page::Ai,
+        Page::Other,
+        Page::Privacy,
+        Page::About,
+    ];
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

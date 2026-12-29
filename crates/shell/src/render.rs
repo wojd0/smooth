@@ -320,7 +320,7 @@ fn pick(st: &mut State, name: &str) -> Option<Vec<What>> {
         "find" => {
             st.drafts.insert(Field::Find, TextBox::new("wi"));
             st.field = Some(Field::Find);
-            What::Settings(Page::General)
+            What::Settings(Page::Bar)
         }
         "about" => {
             st.update = new_version(true);
@@ -455,7 +455,7 @@ fn pick(st: &mut State, name: &str) -> Option<Vec<What>> {
         }
         "settings-town" => {
             st.cfg.weather.town = None;
-            What::Settings(Page::Feeds)
+            What::Settings(Page::Weather)
         }
         "menu-sender" => What::Menu(Menu::Sender("Notes".into(), true)),
         "menu-tray" => {
@@ -511,8 +511,7 @@ fn pick(st: &mut State, name: &str) -> Option<Vec<What>> {
                 st.players = vec![player(1, "MSEdge"), player(2, "Spotify.exe")];
                 st.cfg.pill.quiet = vec!["MSEdge".into()];
                 st.drafts.insert(Field::Words, TextBox::new("Back at two"));
-                st.drafts.insert(Field::Find, TextBox::new(tr("Pill")));
-                What::Settings(Page::Islands)
+                What::Settings(Page::Pill)
             }
             Some(("settings", p)) => {
                 // `settings-bar-screen`: for one screen alone.
@@ -724,9 +723,9 @@ fn layers(gfx: &Rc<Gfx>, demo: impl Fn() -> State, mut icons: std::collections::
                         p.inner(rect(a.x, a.y, a.w, h), |p| views::body(&mut Ui::new(p, &st, ctx), &what));
                         p.unclip();
                     }
-                    if let Some((a, h)) = out.day {
+                    if let Some((a, h)) = out.aside {
                         p.clip(a);
-                        p.inner(rect(a.x, a.y, a.w, h), |p| views::day(&mut Ui::new(p, &st, ctx)));
+                        p.inner(rect(a.x, a.y, a.w, h), |p| views::aside(&mut Ui::new(p, &st, ctx), &what));
                         p.unclip();
                     }
                 })?;
@@ -848,9 +847,16 @@ pub fn view(p: &mut Painter, st: &State, ctx: Ctx, w: &What, r: Rect, scroll: f3
             });
             p.unclip();
         }
-        if let Some((r, h)) = out.day {
+        if let Some((r, h)) = out.aside {
             p.clip(r);
-            p.inner(rect(r.x, r.y, r.w, h), |p| views::day(&mut Ui::new(p, st, ctx)));
+            p.inner(rect(r.x, r.y, r.w, h), |p| {
+                let mut ui = Ui::new(p, st, ctx);
+                views::aside(&mut ui, w);
+                let o = ui.done();
+                if let Some((r, q)) = o.ring {
+                    p.stroke(r, q, 2.0, st.pal.accent);
+                }
+            });
             p.unclip();
         }
     });

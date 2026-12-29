@@ -277,7 +277,7 @@ pub fn draw(ui: &mut Ui, w: &What) {
 }
 
 pub use bar::singing;
-pub use home::{crowded_out, day, day_row};
+pub use home::{crowded_out, day_row};
 /// The scrolled part, if `draw` declared one. The area is as wide as the window onto it.
 pub fn body(ui: &mut Ui, w: &What) {
     match w {
@@ -290,6 +290,14 @@ pub fn body(ui: &mut Ui, w: &What) {
         What::Update => update::body(ui),
         What::Menu(m) => menu::body(ui, m),
         What::Widget(_) | What::Weather | What::Windows(_) => widgets::body(ui, w),
+        _ => {}
+    }
+}
+/// The secondary scrolled part, if `draw` declared one.
+pub fn aside(ui: &mut Ui, w: &What) {
+    match w {
+        What::Home | What::Calendar => home::day(ui),
+        What::Settings(p) => settings::nav(ui, *p),
         _ => {}
     }
 }

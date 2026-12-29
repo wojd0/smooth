@@ -661,7 +661,7 @@ fn calendar(ui: &mut Ui, mut a: Rect, events: usize, fixed: Option<usize>) {
     let list = a.cut_top(events as f32 * EVENT);
     match st.agenda(st.day).len() {
         0 => ui.text(tr("Nothing planned"), list.inset(4.0, 0.0), 13.0, 400, c.dim),
-        n => ui.out.day = Some((list, n as f32 * EVENT)),
+        n => ui.out.aside = Some((list, n as f32 * EVENT)),
     }
     a.cut_top(8.0);
     let hint = if st.day == today { tr("Add to today: lunch 13:00") } else { tr("Add to this day: lunch 13:00") };
@@ -783,7 +783,7 @@ mod tests {
         let mut st = state();
         st.own = (8..15).map(|h| smooth_core::store::OwnEvent { title: "Lunch".into(), start: st.day.at(h * 60) }).collect();
         let ctx = screen(1080.0);
-        let (list, total) = easel.draw(&st, ctx, size(&st, ctx), draw).day.unwrap();
+        let (list, total) = easel.draw(&st, ctx, size(&st, ctx), draw).aside.unwrap();
         assert_eq!((list.h, total), (4.0 * EVENT, 7.0 * EVENT));
         let rows = easel.draw(&st, ctx, (list.w, total), day).spots;
         assert_eq!(rows.iter().filter(|s| matches!(s.act, Act::EventDelete(_))).count(), 7);
