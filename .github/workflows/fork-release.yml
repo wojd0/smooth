@@ -57,6 +57,9 @@ jobs:
 
   publish:
     needs: build
+    concurrency:
+      group: fork-release
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -76,12 +79,13 @@ jobs:
       - run: |
           tag="v$(tr -d '\r\n' < out/version.txt)"
           git log -1 --format='- %s' > notes.md
+          list="$(gh release list --limit 100 --json tagName --jq '.[].tagName')"
+          top="$(printf '%s\n' "$list" "$tag" | sort -V | tail -n 1)"
+          latest=false
+          if [ "$top" = "$tag" ]; then latest=true; fi
           if gh release view "$tag" > /dev/null 2>&1; then
             gh release upload "$tag" out/smooth*.exe out/SHA256SUMS.txt --clobber
-            gh release edit "$tag" --draft=false
+            gh release edit "$tag" --draft=false --latest="$latest"
           else
-            top="$( { gh release list --limit 100 --json tagName --jq '.[].tagName'; echo "$tag"; } | sort -V | tail -n 1)"
-            latest=false
-            if [ "$top" = "$tag" ]; then latest=true; fi
             gh release create "$tag" out/smooth*.exe out/SHA256SUMS.txt --target "$GITHUB_SHA" --latest="$latest" --title "Smooth ${tag#v}" --notes-file notes.md
           fi
