@@ -1,0 +1,87 @@
+name: fork-release
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  build:
+    if: github.repository == 'wojd0/smooth'
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, file: smooth.exe }
+          - { os: windows-11-arm, file: smooth-arm64.exe }
+    runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.file != 'smooth.exe' }}
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update && rustup default stable && rustup component add rustfmt clippy
+      - name: The checks of ci pass
+        run: |
+          cargo fmt --all --check
+          cargo clippy --workspace --all-targets --locked --keep-going
+          cargo test --workspace --locked
+        env:
+          RUSTFLAGS: -Dwarnings -Ctarget-feature=+crt-static
+      - name: Give this build a number above every earlier one
+        run: |
+          base="$(sed -n 's/^version = "\([0-9]*\.[0-9]*\.[0-9]*\)"\r\{0,1\}$/\1/p' Cargo.toml)"
+          patch=$(( ${base##*.} * 1000 + GITHUB_RUN_NUMBER ))
+          test "$patch" -le 65535
+          v="${base%.*}.$patch"
+          sed -i "s/^version = \"$base\"/version = \"$v\"/" Cargo.toml
+          cargo update --workspace --offline
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+      - run: cargo build --release --locked -p smooth-shell
+      - name: It says what it should
+        run: test "$(target/release/smooth.exe --version | tr -d '\r')" = "Smooth $VERSION"
+      - name: It starts on a fresh Windows, without the Visual C++ runtime
+        run: "! grep -aqi vcruntime140 target/release/smooth.exe"
+      - run: mkdir out && cp target/release/smooth.exe "out/$FILE" && cd out && sha256sum -t "$FILE" > "$FILE.sha256" && echo "$VERSION" > version.txt
+        env:
+          FILE: ${{ matrix.file }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.file }}
+          path: out
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: out
+      - run: cat smooth*.sha256 > SHA256SUMS.txt && sha256sum --check --strict SHA256SUMS.txt
+        working-directory: out
+      - run: |
+          tag="v$(tr -d '\r\n' < out/version.txt)"
+          git log -1 --format='- %s' > notes.md
+          if gh release view "$tag" > /dev/null 2>&1; then
+            gh release upload "$tag" out/smooth*.exe out/SHA256SUMS.txt --clobber
+            gh release edit "$tag" --draft=false
+          else
+            top="$( { gh release list --limit 100 --json tagName --jq '.[].tagName'; echo "$tag"; } | sort -V | tail -n 1)"
+            latest=false
+            if [ "$top" = "$tag" ]; then latest=true; fi
+            gh release create "$tag" out/smooth*.exe out/SHA256SUMS.txt --target "$GITHUB_SHA" --latest="$latest" --title "Smooth ${tag#v}" --notes-file notes.md
+          fi
