@@ -971,3 +971,4 @@ Drives & sliders = Meghajtók és csúszkák
 Data & backup = Adatok és biztonsági mentés
 You decide that in the settings, under Home panel = Ezt a beállításokban döntöd el, a Kezdőpanel alatt
 Needs “Remember what I copy”, under Home panel = Szükséges hozzá az „Emlékezzen arra, amit másolok” a Kezdőpanel alatt
+Raise islands on hover = Szigetek megemelése rámutatáskor

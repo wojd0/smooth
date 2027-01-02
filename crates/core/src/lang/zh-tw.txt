@@ -973,3 +973,4 @@ Drives & sliders = 磁碟機與滑桿
 Data & backup = 資料與備份
 You decide that in the settings, under Home panel = 你可以在設定的「首頁」中開啟
 Needs “Remember what I copy”, under Home panel = 需要開啟「首頁」中的「記住我複製的內容」
+Raise islands on hover = 懸停時抬升區塊

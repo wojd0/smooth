@@ -975,3 +975,4 @@ Drives & sliders = Дискілер және жүгірткілер
 Data & backup = Деректер және сақтық көшірме
 You decide that in the settings, under Home panel = Мұны параметрлердегі «Басты панель» бөлімінде таңдайсыз
 Needs “Remember what I copy”, under Home panel = «Басты панель» бөліміндегі «Көшіргенімді сақтау» керек
+Raise islands on hover = Меңзер апарғанда аралшықтарды көтеру

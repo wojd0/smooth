@@ -974,3 +974,4 @@ Drives & sliders = Μονάδες και ρυθμιστικά
 Data & backup = Δεδομένα και αντίγραφα
 You decide that in the settings, under Home panel = Το αποφασίζεις στις ρυθμίσεις, στον Αρχικό πίνακα
 Needs “Remember what I copy”, under Home panel = Απαιτεί «Να θυμάται ό,τι αντιγράφω», στον Αρχικό πίνακα
+Raise islands on hover = Ανύψωση νησιών κατά την αιώρηση

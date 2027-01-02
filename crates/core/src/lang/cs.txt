@@ -970,3 +970,4 @@ Drives & sliders = Disky a posuvníky
 Data & backup = Data a záloha
 You decide that in the settings, under Home panel = Zapnete to v nastavení v sekci Domovský panel
 Needs “Remember what I copy”, under Home panel = Vyžaduje „Pamatovat si, co kopíruji“ v sekci Domovský panel
+Raise islands on hover = Zvedat ostrůvky při najetí myší

@@ -977,3 +977,4 @@ Drives & sliders = Diskovi i klizači
 Data & backup = Podaci i rezervna kopija
 You decide that in the settings, under Home panel = O tome odlučuješ u podešavanjima, pod Početna tabla
 Needs “Remember what I copy”, under Home panel = Potrebno je „Zapamti šta kopiram“ pod Početna tabla
+Raise islands on hover = Podigni ostrva pri prelasku mišem

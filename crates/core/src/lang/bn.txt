@@ -973,3 +973,4 @@ Drives & sliders = ড্রাইভ ও স্লাইডার
 Data & backup = ডেটা ও ব্যাকআপ
 You decide that in the settings, under Home panel = সেটিংসের হোম প্যানেলে তুমিই ঠিক করো
 Needs “Remember what I copy”, under Home panel = হোম প্যানেলে “আমি যা কপি করি তা মনে রাখো” দরকার
+Raise islands on hover = হোভার করলে আইল্যান্ডগুলো উঠাও

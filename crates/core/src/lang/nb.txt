@@ -975,3 +975,4 @@ Drives & sliders = Stasjoner og glidebrytere
 Data & backup = Data og sikkerhetskopi
 You decide that in the settings, under Home panel = Det bestemmer du i innstillingene under Hjem-panel
 Needs “Remember what I copy”, under Home panel = Krever «Husk det jeg kopierer» under Hjem-panel
+Raise islands on hover = Løft øyer når du peker

@@ -979,3 +979,4 @@ Drives & sliders = محركات الأقراص وأشرطة التمرير
 Data & backup = البيانات والنسخ الاحتياطي
 You decide that in the settings, under Home panel = يمكنك تغيير ذلك من قسم اللوحة الرئيسية في الإعدادات
 Needs “Remember what I copy”, under Home panel = يتطلب «تذكّر ما أنسخه» في قسم اللوحة الرئيسية
+Raise islands on hover = رفع الجزر عند التمرير

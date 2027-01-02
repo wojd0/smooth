@@ -976,3 +976,4 @@ Drives & sliders = Diski un slīdņi
 Data & backup = Dati un dublējums
 You decide that in the settings, under Home panel = To vari izvēlēties iestatījumos, sadaļā Sākuma panelis
 Needs “Remember what I copy”, under Home panel = Vajag “Atcerēties, ko kopēju” sadaļā Sākuma panelis
+Raise islands on hover = Pacelt salas, virzot rādītāju

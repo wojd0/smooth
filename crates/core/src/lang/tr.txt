@@ -974,3 +974,4 @@ Drives & sliders = Sürücüler ve kaydırıcılar
 Data & backup = Veriler ve yedekleme
 You decide that in the settings, under Home panel = Ayarlardaki Ana panel bölümünden açabilirsiniz
 Needs “Remember what I copy”, under Home panel = Ana panel bölümünde “Kopyaladıklarımı hatırla” açık olmalı
+Raise islands on hover = Üzerine gelince adaları yükselt

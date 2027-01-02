@@ -976,3 +976,4 @@ Drives & sliders = Jednotky a posuvníky
 Data & backup = Dáta a záloha
 You decide that in the settings, under Home panel = Rozhodnete o tom v nastaveniach v časti Domovský panel
 Needs “Remember what I copy”, under Home panel = Vyžaduje „Pamätať si, čo kopírujem“ v časti Domovský panel
+Raise islands on hover = Nadvihovať ostrovčeky pri ukázaní

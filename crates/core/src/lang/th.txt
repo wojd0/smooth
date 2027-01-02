@@ -975,3 +975,4 @@ Drives & sliders = ไดรฟ์และแถบเลื่อน
 Data & backup = ข้อมูลและการสำรองข้อมูล
 You decide that in the settings, under Home panel = ตั้งค่านี้ได้ในหัวข้อแผงหน้าหลัก
 Needs “Remember what I copy”, under Home panel = ต้องเปิด “จดจำสิ่งที่ฉันคัดลอก” ในหัวข้อแผงหน้าหลัก
+Raise islands on hover = ยก Island เมื่อชี้เมาส์

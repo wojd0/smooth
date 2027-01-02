@@ -975,3 +975,4 @@ Drives & sliders = Schijven en schuifregelaars
 Data & backup = Gegevens en back-up
 You decide that in the settings, under Home panel = Dat bepaal je in de instellingen, onder Startpaneel
 Needs “Remember what I copy”, under Home panel = Vereist “Onthouden wat ik kopieer”, onder Startpaneel
+Raise islands on hover = Eilanden optillen bij aanwijzen

@@ -975,3 +975,4 @@ Drives & sliders = Asemat ja liukusäätimet
 Data & backup = Tiedot ja varmuuskopio
 You decide that in the settings, under Home panel = Päätät siitä asetuksissa kohdassa Kotipaneeli
 Needs “Remember what I copy”, under Home panel = Vaatii asetuksen ”Muista kopioimani” kohdassa Kotipaneeli
+Raise islands on hover = Nosta saarekkeita osoitettaessa

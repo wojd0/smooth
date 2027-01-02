@@ -974,3 +974,4 @@ Drives & sliders = Kettad ja liugurid
 Data & backup = Andmed ja varundus
 You decide that in the settings, under Home panel = Seda otsustad sätetes jaotises Avapaneel
 Needs “Remember what I copy”, under Home panel = Vajab sätet „Jäta meelde, mida kopeerin“ jaotises Avapaneel
+Raise islands on hover = Tõsta saared kursoriga üle liikudes

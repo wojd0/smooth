@@ -973,3 +973,4 @@ Drives & sliders = Drive & penggeser
 Data & backup = Data & cadangan
 You decide that in the settings, under Home panel = Anda menentukannya di pengaturan, di bagian Panel beranda
 Needs “Remember what I copy”, under Home panel = Memerlukan “Ingat yang saya salin”, di bagian Panel beranda
+Raise islands on hover = Angkat pulau saat diarahkan

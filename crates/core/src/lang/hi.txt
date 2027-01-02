@@ -970,3 +970,4 @@ Drives & sliders = ड्राइव और स्लाइडर
 Data & backup = डेटा और बैकअप
 You decide that in the settings, under Home panel = इसे आप सेटिंग में, होम पैनल के अंतर्गत तय करते हैं
 Needs “Remember what I copy”, under Home panel = होम पैनल में “मेरा कॉपी किया याद रखें” ज़रूरी है
+Raise islands on hover = होवर करने पर आइलैंड उठाएँ

@@ -974,3 +974,4 @@ Drives & sliders = Drev og skydeknapper
 Data & backup = Data og sikkerhedskopi
 You decide that in the settings, under Home panel = Det bestemmer du i indstillingerne under Hjemmepanel
 Needs “Remember what I copy”, under Home panel = Kræver »Husk det, jeg kopierer« under Hjemmepanel
+Raise islands on hover = Løft øer, når du peger

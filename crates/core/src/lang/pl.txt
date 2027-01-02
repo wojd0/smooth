@@ -969,3 +969,4 @@ Drives & sliders = Dyski i suwaki
 Data & backup = Dane i kopia zapasowa
 You decide that in the settings, under Home panel = Włączysz to w ustawieniach, w Panelu głównym
 Needs “Remember what I copy”, under Home panel = Wymaga „Zapamiętuj, co kopiuję” w Panelu głównym
+Raise islands on hover = Unoś wyspy po najechaniu

@@ -970,3 +970,4 @@ Drives & sliders = Laufwerke & Regler
 Data & backup = Daten & Sicherung
 You decide that in the settings, under Home panel = Änderbar unter Einstellungen → Übersicht
 Needs “Remember what I copy”, under Home panel = Benötigt „Kopiertes merken“ unter Übersicht
+Raise islands on hover = Inseln beim Zeigen anheben

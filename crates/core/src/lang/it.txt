@@ -969,3 +969,4 @@ Drives & sliders = Unità e cursori
 Data & backup = Dati e backup
 You decide that in the settings, under Home panel = Modificabile in Impostazioni → Pannello Home
 Needs “Remember what I copy”, under Home panel = Richiede «Ricorda ciò che copio» in Pannello Home
+Raise islands on hover = Solleva le isole al passaggio del mouse

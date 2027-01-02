@@ -975,3 +975,4 @@ Drives & sliders = Диски та повзунки
 Data & backup = Дані та резервна копія
 You decide that in the settings, under Home panel = Увімкніть це в налаштуваннях, у розділі «Головна панель»
 Needs “Remember what I copy”, under Home panel = Увімкніть «Зберігати скопійоване» в розділі «Головна панель»
+Raise islands on hover = Підіймати острівці при наведенні

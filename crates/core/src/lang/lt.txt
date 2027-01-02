@@ -976,3 +976,4 @@ Drives & sliders = Diskai ir slankikliai
 Data & backup = Duomenys ir atsarginė kopija
 You decide that in the settings, under Home panel = Tai nustatysi nustatymuose, skiltyje „Pradžios skydelis“
 Needs “Remember what I copy”, under Home panel = Reikia „Prisiminti, ką kopijuoju“ skiltyje „Pradžios skydelis“
+Raise islands on hover = Pakelti salas užvedus žymeklį

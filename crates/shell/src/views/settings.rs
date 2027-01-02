@@ -445,6 +445,7 @@ fn keys_of(p: Page) -> &'static [&'static str] {
             "look.animations",
             "look.style",
             "look.speed",
+            "look.lift",
             "look.saving",
         ],
         Page::Pill => &[
@@ -743,6 +744,7 @@ fn look(l: &mut List) {
     }
     l.pick(tr("Character"), "", picks!(cfg.look.style, look.style; tr("Springy") => MotionStyle::Springy, tr("Calm") => MotionStyle::Calm));
     l.pick(tr("Speed"), "", picks!(cfg.look.speed, look.speed; tr("Relaxed") => MotionSpeed::Relaxed, tr("Normal") => MotionSpeed::Normal, tr("Snappy") => MotionSpeed::Snappy));
+    l.toggle(tr("Raise islands on hover"), "", cfg.look.lift, |c| c.look.lift ^= true);
 }
 
 fn pill(l: &mut List) {

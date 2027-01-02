@@ -978,3 +978,4 @@ Drives & sliders = Unitats i controls lliscants
 Data & backup = Dades i còpia de seguretat
 You decide that in the settings, under Home panel = Pots canviar-ho a l'apartat Tauler d'inici de la configuració
 Needs “Remember what I copy”, under Home panel = Cal activar «Recorda el que copio» al Tauler d'inici
+Raise islands on hover = Eleva les illes en passar el cursor

@@ -462,6 +462,8 @@ pub struct Look {
     pub animations: Animations,
     pub style: MotionStyle,
     pub speed: MotionSpeed,
+    /// Islands rise towards the pointer when hovered.
+    pub lift: bool,
     pub marquee: bool,
     pub saving: Saving,
     pub album_colour: bool,
@@ -1120,6 +1122,7 @@ impl Default for Look {
             animations: Animations::Windows,
             style: MotionStyle::Springy,
             speed: MotionSpeed::Normal,
+            lift: true,
             saving: Saving::Windows,
             marquee: true,
             album_colour: true,
@@ -1590,6 +1593,15 @@ mod tests {
         let saved = Config::parse(&toml::to_string_pretty(&c).unwrap());
         assert!(saved.bar.middle_click_closes);
         assert!(!saved.bar.magnify);
+    }
+
+    #[test]
+    fn lift_defaults_to_on_and_can_be_turned_off() {
+        assert!(Config::default().look.lift);
+        let c = Config::parse("[look]\nlift = false");
+        assert!(!c.look.lift);
+        let saved = Config::parse(&toml::to_string_pretty(&c).unwrap());
+        assert!(!saved.look.lift);
     }
 
     #[test]

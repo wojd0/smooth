@@ -979,3 +979,4 @@ Drives & sliders = درایوها و لغزنده‌ها
 Data & backup = داده‌ها و پشتیبان‌گیری
 You decide that in the settings, under Home panel = می‌توانید آن را در تنظیمات، بخش پنل اصلی، تغییر دهید
 Needs “Remember what I copy”, under Home panel = به «به خاطر سپردن کپی‌ها» در بخش پنل اصلی نیاز دارد
+Raise islands on hover = بالا آوردن جزیره‌ها هنگام قرار گرفتن نشانگر

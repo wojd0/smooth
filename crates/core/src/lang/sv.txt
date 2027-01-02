@@ -974,3 +974,4 @@ Drives & sliders = Enheter och reglage
 Data & backup = Data och säkerhetskopia
 You decide that in the settings, under Home panel = Det bestämmer du i inställningarna under Hempanel
 Needs “Remember what I copy”, under Home panel = Kräver ”Kom ihåg det jag kopierar” under Hempanel
+Raise islands on hover = Lyft öar vid hovring

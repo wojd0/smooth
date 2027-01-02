@@ -975,3 +975,4 @@ Drives & sliders = Ổ đĩa & thanh trượt
 Data & backup = Dữ liệu & sao lưu
 You decide that in the settings, under Home panel = Bạn có thể đổi trong cài đặt, mục Bảng chính
 Needs “Remember what I copy”, under Home panel = Cần bật “Ghi nhớ những gì tôi sao chép” trong mục Bảng chính
+Raise islands on hover = Nâng tiện ích khi di chuột

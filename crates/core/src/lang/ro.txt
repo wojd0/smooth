@@ -972,3 +972,4 @@ Drives & sliders = Unități și glisoare
 Data & backup = Date și copie de rezervă
 You decide that in the settings, under Home panel = Decizi asta în setări, la Panoul Acasă
 Needs “Remember what I copy”, under Home panel = Necesită „Ține minte ce copiez”, la Panoul Acasă
+Raise islands on hover = Ridică insulele la trecerea cursorului

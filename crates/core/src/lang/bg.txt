@@ -977,3 +977,4 @@ Drives & sliders = Устройства и плъзгачи
 Data & backup = Данни и резервно копие
 You decide that in the settings, under Home panel = Решаваш това в настройките, в „Начален панел“
 Needs “Remember what I copy”, under Home panel = Изисква „Запомняне на копираното“ в „Начален панел“
+Raise islands on hover = Повдигане на островите при посочване

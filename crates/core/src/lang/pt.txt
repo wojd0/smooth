@@ -974,3 +974,4 @@ Drives & sliders = Unidades e controles deslizantes
 Data & backup = Dados e backup
 You decide that in the settings, under Home panel = Você decide isso nas configurações, em Painel inicial
 Needs “Remember what I copy”, under Home panel = Precisa de “Lembrar o que eu copio”, em Painel inicial
+Raise islands on hover = Elevar ilhas ao passar o cursor

@@ -976,3 +976,4 @@ Drives & sliders = Lecteurs et curseurs
 Data & backup = Données et sauvegarde
 You decide that in the settings, under Home panel = Activez-le dans Paramètres → Accueil
 Needs “Remember what I copy”, under Home panel = Requiert « Mémoriser ce que je copie » dans Accueil
+Raise islands on hover = Soulever les îlots au survol

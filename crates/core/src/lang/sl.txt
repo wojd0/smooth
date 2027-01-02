@@ -976,3 +976,4 @@ Drives & sliders = Pogoni in drsniki
 Data & backup = Podatki in varnostna kopija
 You decide that in the settings, under Home panel = To določiš v nastavitvah pod Domača plošča
 Needs “Remember what I copy”, under Home panel = Potrebuje »Zapomni si, kar kopiram« pod Domača plošča
+Raise islands on hover = Dvigni otoke ob kazanju

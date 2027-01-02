@@ -972,3 +972,4 @@ Drives & sliders = 드라이브 및 슬라이더
 Data & backup = 데이터 및 백업
 You decide that in the settings, under Home panel = 설정의 홈 패널에서 선택할 수 있습니다
 Needs “Remember what I copy”, under Home panel = 홈 패널에서 ‘복사한 항목 기억’을 켜야 합니다
+Raise islands on hover = 마우스를 올리면 섬 들어 올리기

@@ -977,3 +977,4 @@ Drives & sliders = Unidades y controles deslizantes
 Data & backup = Datos y copia de seguridad
 You decide that in the settings, under Home panel = Se activa en Configuración, en Panel de inicio
 Needs “Remember what I copy”, under Home panel = Requiere «Recordar lo que copio», en Panel de inicio
+Raise islands on hover = Elevar islas al pasar el cursor

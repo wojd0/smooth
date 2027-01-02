@@ -973,3 +973,4 @@ Drives & sliders = 驱动器与滑块
 Data & backup = 数据与备份
 You decide that in the settings, under Home panel = 可在“设置”中的“主页面板”开启
 Needs “Remember what I copy”, under Home panel = 请在“主页面板”中开启“记住我复制的内容”
+Raise islands on hover = 悬停时抬升任务栏组件

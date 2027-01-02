@@ -973,3 +973,4 @@ Drives & sliders = ドライブとスライダー
 Data & backup = データとバックアップ
 You decide that in the settings, under Home panel = 設定の「ホームパネル」で変更できます
 Needs “Remember what I copy”, under Home panel = 「ホームパネル」の「コピーしたものを覚えておく」が必要です
+Raise islands on hover = ホバー時にアイランドを浮かせる
